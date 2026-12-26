@@ -120,7 +120,8 @@
       this.callButton = function(context, buttonType) {
         var button = $.Deferred();
         if (context && context.currentUser) {
-          context.details().then(target => {
+          // the members of a space are not read here
+          context.details({members: false}).then(target => {
             if (!buttonType || buttonType === "vue") {
               let activeButtons = [];
               if (context.isSpace || context.isUser) {
